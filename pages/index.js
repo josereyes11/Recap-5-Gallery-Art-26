@@ -1,22 +1,22 @@
 import useSWR from "swr";
-import ArtPieces from "@/components/ArtPieces";
+import SpotlightPiece from "@/components/Spotlight";
 
 //installed SWR to fetch data
 
 const fetcher = (url) => fetch(url).then((res) => res.json());
 const URL = "https://example-apis.vercel.app/api/art";
 
-export default function HomePage() {
+export default function SpotlightPage() {
   const { data, error, isLoading } = useSWR(URL, fetcher);
 
   //error handling
-  if (error) return <div>failed to load art pieces</div>;
-  if (isLoading) return <div>Loading gallery now...</div>;
+  if (error) return <div>failed to load art piece</div>;
+  if (isLoading) return <div>Loading spotlight piece now...</div>;
 
   return (
     <div>
-      <h1>Art Gallery</h1>
-      <ArtPieces pieces={data} />
+      <h1>Featuring</h1>
+      <SpotlightPiece artPieces={data} />
     </div>
   );
 }
