@@ -2,11 +2,12 @@ import useSWR from "swr";
 import { useRouter } from "next/router";
 import ArtPieceDetails from "@/components/ArtPieceDetails";
 import Link from "next/link";
+import FavoriteButton from "@/components/FavoriteButton";
 
 const fetcher = (url) => fetch(url).then((res) => res.json());
 const URL = "https://example-apis.vercel.app/api/art";
 
-export default function DetailPage() {
+export default function DetailPage({ favorites, onToggleFavorite }) {
   const { slug } = useRouter().query;
 
   const { data, error, isLoading } = useSWR(URL, fetcher);
@@ -26,6 +27,8 @@ export default function DetailPage() {
         artist={piece.artist}
         year={piece.year}
         genre={piece.genre}
+        favorites={favorites}
+        onToggleFavorite={onToggleFavorite}
       />
     </div>
   );

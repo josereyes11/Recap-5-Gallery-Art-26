@@ -1,7 +1,7 @@
 import ArtPiecePreview from "../ArtPiecePreview";
 import Link from "next/link";
 
-export default function ArtPieces({ pieces }) {
+export default function ArtPieces({ pieces, favorites, onToggleFavorite }) {
   return (
     <ul>
       {pieces.map((piece) => (
@@ -11,6 +11,9 @@ export default function ArtPieces({ pieces }) {
               image={piece.imageSource}
               artist={piece.artist}
               title={piece.name}
+              slug={piece.slug}
+              favorites={favorites}
+              onToggleFavorite={onToggleFavorite}
             />
           </Link>
         </li>

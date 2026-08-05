@@ -6,7 +6,7 @@ import SpotlightPiece from "@/components/Spotlight";
 const fetcher = (url) => fetch(url).then((res) => res.json());
 const URL = "https://example-apis.vercel.app/api/art";
 
-export default function SpotlightPage() {
+export default function SpotlightPage({ favorites, onToggleFavorite }) {
   const { data, error, isLoading } = useSWR(URL, fetcher);
 
   //error handling
@@ -16,7 +16,11 @@ export default function SpotlightPage() {
   return (
     <div>
       <h1>Featuring</h1>
-      <SpotlightPiece artPieces={data} />
+      <SpotlightPiece
+        favorites={favorites}
+        artPieces={data}
+        onToggleFavorite={onToggleFavorite}
+      />
     </div>
   );
 }

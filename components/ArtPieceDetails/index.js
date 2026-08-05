@@ -1,6 +1,22 @@
-export default function ArtPieceDetails({ image, title, artist, year, genre }) {
+export default function ArtPieceDetails({
+  image,
+  title,
+  artist,
+  year,
+  genre,
+  favorites,
+  onToggleFavorite,
+  slug,
+}) {
+  const isFavorite = favorites.includes(slug);
+
   return (
     <div>
+      <FavoriteButton
+        isFavorite={isFavorite}
+        onToggleFavorite={() => onToggleFavorite(slug)}
+      />
+
       <img
         src={image}
         alt={title}
