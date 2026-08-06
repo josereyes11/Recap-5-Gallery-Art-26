@@ -1,3 +1,6 @@
+import FavoriteButton from "../FavoriteButton";
+import Image from "next/image";
+
 export default function ArtPieceDetails({
   image,
   title,
@@ -16,12 +19,9 @@ export default function ArtPieceDetails({
         isFavorite={isFavorite}
         onToggleFavorite={() => onToggleFavorite(slug)}
       />
-
-      <img
-        src={image}
-        alt={title}
-        style={{ width: "300px", height: "auto", objectFit: "cover" }}
-      />
+      <div style={{ position: "relative", width: "300px", height: "300px" }}>
+        <Image src={image} alt={title} fill style={{ objectFit: "cover" }} />
+      </div>
       <div>
         <h3>{title}</h3>
         <p>Artist: {artist}</p>
