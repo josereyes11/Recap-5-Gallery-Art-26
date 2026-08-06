@@ -1,12 +1,15 @@
 import ArtPiecePreview from "../ArtPiecePreview";
+import { useMemo } from "react";
 
 export default function SpotlightPiece({
   artPieces,
   favorites,
   onToggleFavorite,
 }) {
-  const randomIndex = Math.floor(Math.random() * artPieces.length);
-  const spotPiece = artPieces[randomIndex];
+  const spotPiece = useMemo(() => {
+    const randomIndex = Math.floor(Math.random() * artPieces.length);
+    return artPieces[randomIndex];
+  }, [artPieces]);
 
   return (
     <div>
