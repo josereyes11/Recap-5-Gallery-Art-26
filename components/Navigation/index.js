@@ -10,6 +10,9 @@ export default function Navigation() {
         <li>
           <Link href="/gallery">Gallery</Link>
         </li>
+        <li>
+          <Link href="/favorites">Favorites</Link>
+        </li>
       </ul>
     </nav>
   );
