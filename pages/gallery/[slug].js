@@ -7,7 +7,12 @@ import FavoriteButton from "@/components/FavoriteButton";
 const fetcher = (url) => fetch(url).then((res) => res.json());
 const URL = "https://example-apis.vercel.app/api/art";
 
-export default function DetailPage({ favorites, onToggleFavorite }) {
+export default function DetailPage({
+  favorites,
+  onToggleFavorite,
+  comments,
+  onAddComment,
+}) {
   const { slug } = useRouter().query;
 
   const { data, error, isLoading } = useSWR(URL, fetcher);
@@ -16,6 +21,9 @@ export default function DetailPage({ favorites, onToggleFavorite }) {
 
   const piece = data.find((item) => item.slug === slug);
   if (!piece) return <div>Piece not found</div>;
+
+  // filter out comments to display only ones that belong to each piece.
+  const pieceComments = comments.filter((comment) => comment.slug === slug);
 
   return (
     <div>
@@ -29,6 +37,9 @@ export default function DetailPage({ favorites, onToggleFavorite }) {
         genre={piece.genre}
         favorites={favorites}
         onToggleFavorite={onToggleFavorite}
+        comments={pieceComments}
+        onAddComment={onAddComment}
+        slug={slug}
       />
     </div>
   );

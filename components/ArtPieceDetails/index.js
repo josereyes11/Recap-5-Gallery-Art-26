@@ -1,5 +1,7 @@
 import FavoriteButton from "../FavoriteButton";
 import Image from "next/image";
+import CommentForm from "../CommentForm";
+import Comments from "../Comments";
 
 export default function ArtPieceDetails({
   image,
@@ -10,6 +12,8 @@ export default function ArtPieceDetails({
   favorites,
   onToggleFavorite,
   slug,
+  comments,
+  onAddComment,
 }) {
   const isFavorite = favorites.includes(slug);
 
@@ -28,6 +32,10 @@ export default function ArtPieceDetails({
         <p>Year: {year}</p>
         <p>Genre: {genre}</p>
       </div>
+      <CommentForm
+        onSubmitComment={(commentText) => onAddComment(slug, commentText)}
+      />
+      <Comments comments={comments} />
     </div>
   );
 }
