@@ -1,10 +1,15 @@
 import GlobalStyle from "../styles";
 import Navigation from "@/components/Navigation";
-import { useState } from "react";
+import useLocalStorageState from "use-local-storage-state";
 
 export default function App({ Component, pageProps }) {
-  const [favorites, setFavorites] = useState([]);
-  const [comments, setComments] = useState([]);
+  const [favorites, setFavorites] = useLocalStorageState("favorites", {
+    defaultValue: [],
+  });
+
+  const [comments, setComments] = useLocalStorageState("comments", {
+    defaultValue: [],
+  });
 
   /*--function to check if artpiece is already in favorites--*/
   function handleToggleFavorite(slug) {
