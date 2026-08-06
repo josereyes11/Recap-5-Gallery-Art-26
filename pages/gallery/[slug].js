@@ -12,6 +12,7 @@ export default function DetailPage({
   onToggleFavorite,
   comments,
   onAddComment,
+  colors,
 }) {
   const { slug } = useRouter().query;
 
@@ -40,6 +41,7 @@ export default function DetailPage({
         comments={pieceComments}
         onAddComment={onAddComment}
         slug={slug}
+        colors={piece.colors}
       />
     </div>
   );

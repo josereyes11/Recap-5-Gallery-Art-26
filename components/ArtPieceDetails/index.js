@@ -2,6 +2,7 @@ import FavoriteButton from "../FavoriteButton";
 import Image from "next/image";
 import CommentForm from "../CommentForm";
 import Comments from "../Comments";
+import ColorPalette from "../ColorPalette";
 
 export default function ArtPieceDetails({
   image,
@@ -14,6 +15,7 @@ export default function ArtPieceDetails({
   slug,
   comments,
   onAddComment,
+  colors,
 }) {
   const isFavorite = favorites.includes(slug);
 
@@ -32,6 +34,7 @@ export default function ArtPieceDetails({
         <p>Year: {year}</p>
         <p>Genre: {genre}</p>
       </div>
+      <ColorPalette colors={colors} />
       <CommentForm
         onSubmitComment={(commentText) => onAddComment(slug, commentText)}
       />
