@@ -1,6 +1,8 @@
 import GlobalStyle from "../styles";
 import Navigation from "@/components/Navigation";
 import useLocalStorageState from "use-local-storage-state";
+import { ThemeProvider } from "styled-components";
+import theme from "@/theme";
 
 export default function App({ Component, pageProps }) {
   const [favorites, setFavorites] = useLocalStorageState("favorites", {
@@ -46,15 +48,17 @@ export default function App({ Component, pageProps }) {
 
   return (
     <>
-      <GlobalStyle />
-      <Component
-        {...pageProps}
-        favorites={favorites}
-        onToggleFavorite={handleToggleFavorite}
-        onAddComment={handleAddComment}
-        comments={comments}
-      />
-      <Navigation />
+      <ThemeProvider theme={theme}>
+        <GlobalStyle />
+        <Navigation />
+        <Component
+          {...pageProps}
+          favorites={favorites}
+          onToggleFavorite={handleToggleFavorite}
+          onAddComment={handleAddComment}
+          comments={comments}
+        />
+      </ThemeProvider>
     </>
   );
 }

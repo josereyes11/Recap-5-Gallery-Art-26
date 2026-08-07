@@ -3,6 +3,32 @@ import Image from "next/image";
 import CommentForm from "../CommentForm";
 import Comments from "../Comments";
 import ColorPalette from "../ColorPalette";
+import styled from "styled-components";
+
+const StyledDetails = styled.div`
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: center;
+  width: 600px;
+  font-size: small;
+  margin: 60px 0;
+`;
+
+const StyledInfoDetail = styled.div`
+  display: flex;
+  flex-direction: column;
+  line-height: 0;
+`;
+
+const StyledCommentContainer = styled.div`
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100%;
+  margin: 60px 0;
+`;
 
 export default function ArtPieceDetails({
   image,
@@ -16,29 +42,44 @@ export default function ArtPieceDetails({
   comments,
   onAddComment,
   colors,
+  dimensions,
 }) {
   const isFavorite = favorites.includes(slug);
 
   return (
     <div>
-      <FavoriteButton
-        isFavorite={isFavorite}
-        onToggleFavorite={() => onToggleFavorite(slug)}
+      <Image
+        src={image}
+        alt={title}
+        width={dimensions.width}
+        height={dimensions.height}
+        style={{
+          width: "100%",
+          height: "auto",
+          maxWidth: "1100px",
+          margin: "60px",
+        }}
       />
-      <div style={{ position: "relative", width: "300px", height: "300px" }}>
-        <Image src={image} alt={title} fill style={{ objectFit: "cover" }} />
-      </div>
-      <div>
-        <h3>{title}</h3>
-        <p>Artist: {artist}</p>
-        <p>Year: {year}</p>
-        <p>Genre: {genre}</p>
-      </div>
+      <StyledDetails>
+        <StyledInfoDetail>
+          <h3>{title}</h3>
+          <p>Artist: {artist}</p>
+          <p>Year: {year}</p>
+          <p>Genre: {genre}</p>
+        </StyledInfoDetail>
+        <FavoriteButton
+          isFavorite={isFavorite}
+          onToggleFavorite={() => onToggleFavorite(slug)}
+        />
+      </StyledDetails>
+      <StyledCommentContainer>
+        <CommentForm
+          onSubmitComment={(commentText) => onAddComment(slug, commentText)}
+        />
+        <Comments comments={comments} />
+      </StyledCommentContainer>
+
       <ColorPalette colors={colors} />
-      <CommentForm
-        onSubmitComment={(commentText) => onAddComment(slug, commentText)}
-      />
-      <Comments comments={comments} />
     </div>
   );
 }

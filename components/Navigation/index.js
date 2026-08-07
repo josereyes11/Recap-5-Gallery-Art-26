@@ -1,11 +1,23 @@
 import Link from "next/link";
+import styled from "styled-components";
+
+const NavigationBarInternLayout = styled.ul`
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  list-style: none;
+
+  a {
+    text-decoration: none;
+  }
+`;
 
 export default function Navigation() {
   return (
     <nav>
-      <ul>
+      <NavigationBarInternLayout>
         <li>
-          <Link href="/">Spotlight</Link>
+          <Link href="/">EXHIBIT B</Link>
         </li>
         <li>
           <Link href="/gallery">Gallery</Link>
@@ -13,7 +25,7 @@ export default function Navigation() {
         <li>
           <Link href="/favorites">Favorites</Link>
         </li>
-      </ul>
+      </NavigationBarInternLayout>
     </nav>
   );
 }

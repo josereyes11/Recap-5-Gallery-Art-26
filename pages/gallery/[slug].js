@@ -28,8 +28,8 @@ export default function DetailPage({
 
   return (
     <div>
-      <h1>Piece overview</h1>
       <Link href={"/gallery"}>Back to gallery...</Link>
+      <h1>Piece overview</h1>
       <ArtPieceDetails
         image={piece.imageSource}
         title={piece.name}
@@ -42,6 +42,7 @@ export default function DetailPage({
         onAddComment={onAddComment}
         slug={slug}
         colors={piece.colors}
+        dimensions={piece.dimensions}
       />
     </div>
   );

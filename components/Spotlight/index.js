@@ -20,6 +20,7 @@ export default function SpotlightPiece({
         slug={spotPiece.slug}
         favorites={favorites}
         onToggleFavorite={onToggleFavorite}
+        dimensions={spotPiece.dimensions}
       />
     </div>
   );

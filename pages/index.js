@@ -15,7 +15,6 @@ export default function SpotlightPage({ favorites, onToggleFavorite }) {
 
   return (
     <div>
-      <h1>Featuring</h1>
       <SpotlightPiece
         favorites={favorites}
         artPieces={data}
@@ -23,4 +22,8 @@ export default function SpotlightPage({ favorites, onToggleFavorite }) {
       />
     </div>
   );
+}
+
+{
+  /* <h1>Spotlight piece</h1> */
 }

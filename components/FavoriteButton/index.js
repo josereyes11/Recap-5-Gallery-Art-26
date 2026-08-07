@@ -1,4 +1,5 @@
 import HeartIcon from "@/assets/heart.svg";
+import styled from "styled-components";
 
 export default function FavoriteButton({ isFavorite, onToggleFavorite }) {
   function handleClickPropagation(event) {
@@ -7,14 +8,24 @@ export default function FavoriteButton({ isFavorite, onToggleFavorite }) {
     onToggleFavorite();
   }
 
+  const StyledFavoriteButton = styled.button`
+    background-color: transparent;
+    border-radius: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    justify-content: center;
+    align-items: center;
+  `;
+
   return (
-    <button onClick={handleClickPropagation}>
+    <StyledFavoriteButton onClick={handleClickPropagation}>
       <HeartIcon
         fill={isFavorite ? "#B20931" : "transparent"}
         stroke="#B20931"
         width="24"
         height="24"
       />
-    </button>
+    </StyledFavoriteButton>
   );
 }

@@ -1,11 +1,31 @@
 import ArtPiecePreview from "../ArtPiecePreview";
 import Link from "next/link";
+import styled from "styled-components";
+
+export const GalleryGrid = styled.ul`
+  column-count: 2;
+  column-gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+`;
+
+export const GalleryItem = styled.li`
+  break-inside: avoid;
+  margin-bottom: 8px;
+
+  a {
+    text-decoration: none;
+    color: inherit;
+    font-size: small;
+  }
+`;
 
 export default function ArtPieces({ pieces, favorites, onToggleFavorite }) {
   return (
-    <ul>
+    <GalleryGrid>
       {pieces.map((piece) => (
-        <li key={piece.slug}>
+        <GalleryItem key={piece.slug}>
           <Link href={`/gallery/${piece.slug}`}>
             <ArtPiecePreview
               image={piece.imageSource}
@@ -14,10 +34,11 @@ export default function ArtPieces({ pieces, favorites, onToggleFavorite }) {
               slug={piece.slug}
               favorites={favorites}
               onToggleFavorite={onToggleFavorite}
+              dimensions={piece.dimensions}
             />
           </Link>
-        </li>
+        </GalleryItem>
       ))}
-    </ul>
+    </GalleryGrid>
   );
 }

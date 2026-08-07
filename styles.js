@@ -9,6 +9,15 @@ export default createGlobalStyle`
 
   body {
     margin: 0;
-    font-family: system-ui;
+    font-family: ${(props) => props.theme.fontFamily};
+    background-color: ${(props) => props.theme.background};
+    color: ${(props) => props.theme.colors.text}
+  }
+
+  h1 {
+    font-size: 14rem;
+    text-transform: uppercase;
+    line-height: 80%;
+    font-family: ${(props) => props.theme.headingFontFamily};
   }
 `;
