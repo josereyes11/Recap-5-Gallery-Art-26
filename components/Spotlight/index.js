@@ -1,5 +1,49 @@
-import ArtPiecePreview from "../ArtPiecePreview";
 import { useMemo } from "react";
+import Image from "next/image";
+import styled from "styled-components";
+import FavoriteButton from "../FavoriteButton";
+import Link from "next/link";
+
+const HeroGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  height: 100vh;
+`;
+
+const ImageContainer = styled.div`
+  position: relative;
+  grid-column: 1 / span 3;
+  height: 100vh;
+  overflow: hidden;
+`;
+
+const ExhibitText = styled.h1`
+  position: absolute;
+  bottom: 140px;
+  right: 20px;
+  margin: 0;
+  text-align: right;
+  color: #f5f5f5;
+  font-size: 160px;
+`;
+
+const InfoColumn = styled.div`
+  grid-column: 4;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 16px;
+  line-height: 0;
+  font-size: small;
+  a,
+  a:visited,
+  a:link {
+    text-decoration: none;
+    color: #421010;
+  }
+`;
 
 export default function SpotlightPiece({
   artPieces,
@@ -12,16 +56,28 @@ export default function SpotlightPiece({
   }, [artPieces]);
 
   return (
-    <div>
-      <ArtPiecePreview
-        image={spotPiece.imageSource}
-        artist={spotPiece.artist}
-        title={spotPiece.name}
-        slug={spotPiece.slug}
-        favorites={favorites}
-        onToggleFavorite={onToggleFavorite}
-        dimensions={spotPiece.dimensions}
-      />
-    </div>
+    <HeroGrid>
+      <ImageContainer>
+        <Link href={`/gallery/${spotPiece.slug}`}>
+          <Image
+            src={spotPiece.imageSource}
+            alt={spotPiece.name}
+            fill
+            style={{ objectFit: "cover" }}
+          />
+        </Link>
+        <ExhibitText>EXHIBIT B</ExhibitText>
+      </ImageContainer>
+      <InfoColumn>
+        <FavoriteButton
+          isFavorite={favorites.includes(spotPiece.slug)}
+          onToggleFavorite={() => onToggleFavorite(spotPiece.slug)}
+        />
+        <Link href={`/gallery/${spotPiece.slug}`}>
+          <h3>{spotPiece.name}</h3>
+          <p>{spotPiece.artist}</p>
+        </Link>
+      </InfoColumn>
+    </HeroGrid>
   );
 }

@@ -29,7 +29,7 @@ export default function DetailPage({
   return (
     <div>
       <Link href={"/gallery"}>Back to gallery...</Link>
-      <h1>Piece overview</h1>
+      <h1>{piece.name}</h1>
       <ArtPieceDetails
         image={piece.imageSource}
         title={piece.name}

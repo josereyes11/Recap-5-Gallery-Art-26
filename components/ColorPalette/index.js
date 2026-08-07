@@ -3,8 +3,8 @@ import styled from "styled-components";
 const StyledColorPalette = styled.div`
   display: flex;
   flex-direction: row;
-  width: 100%;
-  margin-left: 60px;
+  max-width: 100vw;
+  padding-left: 60px;
 `;
 
 export default function ColorPalette({ colors }) {
@@ -15,7 +15,7 @@ export default function ColorPalette({ colors }) {
           key={color}
           style={{
             backgroundColor: color,
-            width: "100%",
+            flex: 1,
             height: "800px",
           }}
         ></div>

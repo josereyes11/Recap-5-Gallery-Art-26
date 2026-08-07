@@ -14,7 +14,7 @@ export default function FavoritesPage({ onToggleFavorite, favorites }) {
 
   return (
     <div>
-      <h1>Favorite pieces</h1>
+      <h1>My Favorites</h1>
       {filteredPieces.length === 0 ? (
         <div className="message-of-emptiness-container">
           <p className="message-of-emptiness">

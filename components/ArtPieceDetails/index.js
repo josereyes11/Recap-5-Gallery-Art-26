@@ -30,6 +30,18 @@ const StyledCommentContainer = styled.div`
   margin: 60px 0;
 `;
 
+const StyledH3 = styled.div`
+  padding-left: 60px;
+`;
+
+const GradientTitle = styled.h3`
+  background: red;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+`;
+
 export default function ArtPieceDetails({
   image,
   title,
@@ -58,11 +70,14 @@ export default function ArtPieceDetails({
           height: "auto",
           maxWidth: "1100px",
           margin: "60px",
+          borderRadius: "16px",
         }}
       />
       <StyledDetails>
         <StyledInfoDetail>
-          <h3>{title}</h3>
+          <GradientTitle colors={colors} direction={"to right"}>
+            {title}
+          </GradientTitle>
           <p>Artist: {artist}</p>
           <p>Year: {year}</p>
           <p>Genre: {genre}</p>
@@ -78,7 +93,9 @@ export default function ArtPieceDetails({
         />
         <Comments comments={comments} />
       </StyledCommentContainer>
-
+      <StyledH3>
+        <h3>Get the colors</h3>
+      </StyledH3>
       <ColorPalette colors={colors} />
     </div>
   );
