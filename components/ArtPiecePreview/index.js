@@ -1,5 +1,32 @@
 import FavoriteButton from "../FavoriteButton";
 import Image from "next/image";
+import styled from "styled-components";
+
+const StyledCard = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+`;
+
+const InfoCard = styled.div`
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+`;
+
+const TittleAndArtist = styled.div`
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 16px;
+
+  h3,
+  p {
+    margin: 0;
+  }
+`;
 
 export default function ArtPiecePreview({
   image,
@@ -8,22 +35,34 @@ export default function ArtPiecePreview({
   slug,
   favorites,
   onToggleFavorite,
+  dimensions,
 }) {
   //variable to check if favorites array includes the slug already
   const isFavorite = favorites.includes(slug);
   return (
-    <div>
-      <FavoriteButton
-        isFavorite={isFavorite}
-        onToggleFavorite={() => onToggleFavorite(slug)}
+    <StyledCard>
+      <Image
+        src={image}
+        alt={title}
+        width={dimensions.width}
+        height={dimensions.height}
+        style={{
+          width: "100%",
+          height: "auto",
+          display: "block",
+          borderRadius: "16px",
+        }}
       />
-      <div style={{ position: "relative", width: "300px", height: "300px" }}>
-        <Image src={image} alt={title} fill style={{ objectFit: "cover" }} />
-      </div>
-      <div>
-        <h3>{title}</h3>
-        <p>{artist}</p>
-      </div>
-    </div>
+      <InfoCard>
+        <TittleAndArtist>
+          <h3>{title}</h3>
+          <p>{artist}</p>
+        </TittleAndArtist>
+        <FavoriteButton
+          isFavorite={isFavorite}
+          onToggleFavorite={() => onToggleFavorite(slug)}
+        />
+      </InfoCard>
+    </StyledCard>
   );
 }

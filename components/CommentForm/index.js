@@ -9,7 +9,7 @@ export default function CommentForm({ onSubmitComment }) {
 
   return (
     <form onSubmit={handleSubmit}>
-      <label htmlFor="comment">Post a comment: </label>
+      <label htmlFor="comment">Leave a comment: </label>
       <input type="text" id="comment" name="comment" required></input>
       <button type="submit">Submit</button>
     </form>

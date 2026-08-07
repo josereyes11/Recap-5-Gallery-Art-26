@@ -1,17 +1,25 @@
+import styled from "styled-components";
+
+const StyledColorPalette = styled.div`
+  display: flex;
+  flex-direction: row;
+  max-width: 100vw;
+  padding-left: 60px;
+`;
+
 export default function ColorPalette({ colors }) {
   return (
-    <div className="color-palette-container">
+    <StyledColorPalette>
       {colors.map((color) => (
         <div
           key={color}
           style={{
             backgroundColor: color,
-            width: "64px",
-            height: "64px",
-            borderRadius: "50%",
+            flex: 1,
+            height: "800px",
           }}
         ></div>
       ))}
-    </div>
+    </StyledColorPalette>
   );
 }
