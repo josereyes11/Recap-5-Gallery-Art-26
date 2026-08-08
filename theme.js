@@ -4,7 +4,7 @@ const theme = {
   colors: {
     primary: "#ec3232",
     background: "#f5f5f5",
-    text: "#421010",
+    text: "#360345",
     muted: "",
   },
   spacing: {

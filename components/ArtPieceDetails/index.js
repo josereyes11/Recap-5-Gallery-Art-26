@@ -5,16 +5,30 @@ import Comments from "../Comments";
 import ColorPalette from "../ColorPalette";
 import styled from "styled-components";
 
+const GradientTitle = styled.h1`
+  font-size: 14rem;
+  margin: 0 0 40px 30px;
+  hyphens: auto;
+  overflow-wrap: break-word;
+  padding-bottom: 3rem;
+  background: linear-gradient(
+    ${(props) => props.direction || "to right"},
+    ${(props) => props.colors.join(", ")}
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+`;
 const StyledDetails = styled.div`
   display: flex;
   flex-direction: row;
-  justify-content: space-around;
+  justify-content: space-between;
   align-items: center;
   width: 600px;
   font-size: small;
-  margin: 60px 0;
+  padding: 40px 0 40px 100px;
 `;
-
 const StyledInfoDetail = styled.div`
   display: flex;
   flex-direction: column;
@@ -23,24 +37,16 @@ const StyledInfoDetail = styled.div`
 
 const StyledCommentContainer = styled.div`
   display: flex;
-  flex-direction: row;
-  justify-content: flex-end;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-end;
   width: 100%;
-  margin: 60px 0;
+  padding-right: 60px;
+  margin-bottom: 200px;
 `;
 
-const StyledH3 = styled.div`
+/* const StyledH3 = styled.div`
   padding-left: 60px;
-`;
-
-const GradientTitle = styled.h3`
-  background: red;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-`;
+`; */
 
 export default function ArtPieceDetails({
   image,
@@ -60,6 +66,9 @@ export default function ArtPieceDetails({
 
   return (
     <div>
+      <GradientTitle colors={colors} direction={"to right"}>
+        {title}
+      </GradientTitle>
       <Image
         src={image}
         alt={title}
@@ -69,15 +78,13 @@ export default function ArtPieceDetails({
           width: "100%",
           height: "auto",
           maxWidth: "1100px",
-          margin: "60px",
+          margin: "0 60px",
           borderRadius: "16px",
         }}
       />
       <StyledDetails>
         <StyledInfoDetail>
-          <GradientTitle colors={colors} direction={"to right"}>
-            {title}
-          </GradientTitle>
+          <h3>{title}</h3>
           <p>Artist: {artist}</p>
           <p>Year: {year}</p>
           <p>Genre: {genre}</p>
@@ -89,14 +96,16 @@ export default function ArtPieceDetails({
       </StyledDetails>
       <StyledCommentContainer>
         <CommentForm
-          onSubmitComment={(commentText) => onAddComment(slug, commentText)}
+          onSubmitComment={(userName, commentText) =>
+            onAddComment(slug, userName, commentText)
+          }
         />
         <Comments comments={comments} />
       </StyledCommentContainer>
-      <StyledH3>
+      {/*       <StyledH3>
         <h3>Get the colors</h3>
       </StyledH3>
-      <ColorPalette colors={colors} />
+      <ColorPalette colors={colors} /> */}
     </div>
   );
 }

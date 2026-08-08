@@ -23,8 +23,9 @@ const ExhibitText = styled.h1`
   right: 20px;
   margin: 0;
   text-align: right;
-  color: #f5f5f5;
+  color: white;
   font-size: 160px;
+  mix-blend-mode: overlay;
 `;
 
 const InfoColumn = styled.div`

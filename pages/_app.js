@@ -28,7 +28,7 @@ export default function App({ Component, pageProps }) {
   }
 
   /*--function to handle comments --*/
-  function handleAddComment(slug, commentText) {
+  function handleAddComment(slug, userName, commentText) {
     // Get the date + time
     const now = new Date();
     const date = now.toLocaleDateString();
@@ -36,6 +36,7 @@ export default function App({ Component, pageProps }) {
 
     //add slug to comment to add unique identifier
     const newComment = {
+      user: userName,
       text: commentText,
       date: date,
       time: time,

@@ -2,7 +2,30 @@ import useSWR from "swr";
 import { useRouter } from "next/router";
 import ArtPieceDetails from "@/components/ArtPieceDetails";
 import Link from "next/link";
-import FavoriteButton from "@/components/FavoriteButton";
+import styled from "styled-components";
+import ArrowLeft from "@/assets/arrow--left.svg";
+
+const StyledBackContainer = styled.div`
+  display: flex;
+  flex-direction: row;
+  padding: 32px;
+  width: max-content;
+  height: max-content;
+  z-index: 10;
+  position: relative;
+`;
+
+const StyledBack = styled(Link)`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background-color: #fbf4f4;
+  padding: 24px;
+  border-radius: 4px;
+  text-decoration: none;
+  color: #421010;
+`;
 
 const fetcher = (url) => fetch(url).then((res) => res.json());
 const URL = "https://example-apis.vercel.app/api/art";
@@ -28,8 +51,12 @@ export default function DetailPage({
 
   return (
     <div>
-      <Link href={"/gallery"}>Back to gallery...</Link>
-      <h1>{piece.name}</h1>
+      <StyledBackContainer>
+        <StyledBack href={"/gallery"}>
+          <ArrowLeft width="32" height="32" />
+          Back to gallery
+        </StyledBack>
+      </StyledBackContainer>
       <ArtPieceDetails
         image={piece.imageSource}
         title={piece.name}
