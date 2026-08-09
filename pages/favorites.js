@@ -1,5 +1,10 @@
 import useSWR from "swr";
 import ArtPieces from "@/components/ArtPieces";
+import styled from "styled-components";
+
+const StyledH1Container = styled.div`
+  padding-left: 20px;
+`;
 
 const fetcher = (url) => fetch(url).then((res) => res.json());
 const URL = "https://example-apis.vercel.app/api/art";
@@ -14,12 +19,12 @@ export default function FavoritesPage({ onToggleFavorite, favorites }) {
 
   return (
     <div>
-      <h1>My Favorites</h1>
+      <StyledH1Container>
+        <h1>My Favorites</h1>
+      </StyledH1Container>
       {filteredPieces.length === 0 ? (
-        <div className="message-of-emptiness-container">
-          <p className="message-of-emptiness">
-            Your favorite page is empty, mark your favorite pieces!
-          </p>
+        <div>
+          <p>Your favorite page is empty, mark your favorite pieces!</p>
         </div>
       ) : (
         <ArtPieces

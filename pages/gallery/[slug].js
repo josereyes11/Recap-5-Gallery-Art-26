@@ -22,9 +22,13 @@ const StyledBack = styled(Link)`
   gap: 16px;
   background-color: #fbf4f4;
   padding: 24px;
-  border-radius: 4px;
+  border-radius: 8px;
   text-decoration: none;
   color: #421010;
+  &:hover {
+    background-color: #caaaaa;
+    color: #421010;
+  }
 `;
 
 const fetcher = (url) => fetch(url).then((res) => res.json());
@@ -53,7 +57,7 @@ export default function DetailPage({
     <div>
       <StyledBackContainer>
         <StyledBack href={"/gallery"}>
-          <ArrowLeft width="32" height="32" />
+          <ArrowLeft width="32" height="32" fill="currentColor" />
           Back to gallery
         </StyledBack>
       </StyledBackContainer>
