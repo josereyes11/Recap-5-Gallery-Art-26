@@ -1,6 +1,10 @@
 import useSWR from "swr";
 import ArtPieces from "@/components/ArtPieces";
+import styled from "styled-components";
 
+const StyledH1Container = styled.div`
+  padding-left: 20px;
+`;
 //installed SWR to fetch data
 
 const fetcher = (url) => fetch(url).then((res) => res.json());
@@ -15,7 +19,9 @@ export default function GalleryPage({ onToggleFavorite, favorites }) {
 
   return (
     <div>
-      <h1>Explore the Gallery</h1>
+      <StyledH1Container>
+        <h1>Explore the Gallery</h1>
+      </StyledH1Container>
       <ArtPieces
         onToggleFavorite={onToggleFavorite}
         favorites={favorites}

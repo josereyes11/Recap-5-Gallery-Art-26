@@ -4,10 +4,11 @@ import styled from "styled-components";
 
 export const GalleryGrid = styled.ul`
   column-count: 2;
-  column-gap: 8px;
+  column-gap: 16px;
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 0 40px;
+  margin-bottom: 200px;
 `;
 
 export const GalleryItem = styled.li`
