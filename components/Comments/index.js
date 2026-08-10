@@ -7,6 +7,10 @@ const StyledList = styled.ul`
   gap: 16px;
   width: 600px;
   padding-inline-start: 0;
+
+  @media (max-width: 768px) {
+    width: 100%;
+  }
 `;
 
 const StyledComment = styled.li`

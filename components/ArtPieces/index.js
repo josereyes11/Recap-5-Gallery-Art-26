@@ -9,6 +9,11 @@ export const GalleryGrid = styled.ul`
   margin: 0;
   padding: 0 40px;
   margin-bottom: 200px;
+
+  @media (max-width: 768px) {
+    column-count: 1;
+    padding: 0 16px;
+  }
 `;
 
 export const GalleryItem = styled.li`
@@ -16,6 +21,7 @@ export const GalleryItem = styled.li`
   margin-bottom: 8px;
 
   a {
+    display: block;
     text-decoration: none;
     color: inherit;
     font-size: small;

@@ -27,6 +27,11 @@ const TitleAndArtist = styled.div`
   p {
     margin: 0;
   }
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 `;
 
 export default function ArtPiecePreview({

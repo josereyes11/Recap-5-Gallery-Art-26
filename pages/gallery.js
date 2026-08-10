@@ -4,6 +4,10 @@ import styled from "styled-components";
 
 const StyledH1Container = styled.div`
   padding-left: 20px;
+
+  @media (max-width: 768px) {
+    padding: 10px;
+  }
 `;
 //installed SWR to fetch data
 

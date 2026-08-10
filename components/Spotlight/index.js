@@ -8,6 +8,11 @@ const HeroGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   height: 100vh;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
 `;
 
 const ImageContainer = styled.div`
@@ -15,6 +20,11 @@ const ImageContainer = styled.div`
   grid-column: 1 / span 3;
   height: 100vh;
   overflow: hidden;
+
+  @media (max-width: 768px) {
+    grid-column: 1;
+    height: 80vh;
+  }
 `;
 
 const ExhibitText = styled.h1`
@@ -26,6 +36,12 @@ const ExhibitText = styled.h1`
   color: white;
   font-size: 160px;
   mix-blend-mode: overlay;
+
+  @media (max-width: 768px) {
+    font-size: 48px;
+    bottom: 20px;
+    right: 10px;
+  }
 `;
 
 const InfoColumn = styled.div`
@@ -50,6 +66,12 @@ const InfoColumn = styled.div`
     hyphens: auto;
     overflow-wrap: break-word;
     line-height: 1.2;
+  }
+
+  @media (max-width: 768px) {
+    grid-column: 1;
+    height: auto;
+    padding: 24px 16px;
   }
 `;
 

@@ -19,7 +19,23 @@ const GradientTitle = styled.h1`
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
+
+  @media (max-width: 768px) {
+    font-size: 3rem;
+    margin: 0 0 24px 16px;
+    padding-bottom: 1rem;
+  }
 `;
+
+const StyledImageWrapper = styled.div`
+  margin: 0 60px;
+
+  @media (max-width: 768px) {
+    margin: 0;
+    padding: 0 16px;
+  }
+`;
+
 const StyledDetails = styled.div`
   display: flex;
   flex-direction: row;
@@ -28,11 +44,23 @@ const StyledDetails = styled.div`
   width: 600px;
   font-size: small;
   padding: 40px 0 40px 100px;
+
+  @media (max-width: 768px) {
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 24px 16px;
+  }
 `;
 const StyledInfoDetail = styled.div`
   display: flex;
   flex-direction: column;
   line-height: 0;
+
+  @media (max-width: 768px) {
+    line-height: 1.2;
+  }
 `;
 
 const StyledCommentContainer = styled.div`
@@ -42,6 +70,12 @@ const StyledCommentContainer = styled.div`
   width: 100%;
   padding-right: 60px;
   margin-bottom: 200px;
+
+  @media (max-width: 768px) {
+    align-items: center;
+    padding: 0 16px;
+    margin-bottom: 100px;
+  }
 `;
 
 /* const StyledH3 = styled.div`
@@ -69,19 +103,20 @@ export default function ArtPieceDetails({
       <GradientTitle colors={colors} direction={"to right"}>
         {title}
       </GradientTitle>
-      <Image
-        src={image}
-        alt={title}
-        width={dimensions.width}
-        height={dimensions.height}
-        style={{
-          width: "100%",
-          height: "auto",
-          maxWidth: "1100px",
-          margin: "0 60px",
-          borderRadius: "16px",
-        }}
-      />
+      <StyledImageWrapper>
+        <Image
+          src={image}
+          alt={title}
+          width={dimensions.width}
+          height={dimensions.height}
+          style={{
+            width: "100%",
+            height: "auto",
+            maxWidth: "1100px",
+            borderRadius: "16px",
+          }}
+        />
+      </StyledImageWrapper>
       <StyledDetails>
         <StyledInfoDetail>
           <h3>{title}</h3>

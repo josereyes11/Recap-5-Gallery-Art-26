@@ -6,6 +6,10 @@ const StyledFormComment = styled.form`
   gap: 8px;
   align-items: start;
   width: 600px;
+
+  @media (max-width: 768px) {
+    width: 100%;
+  }
 `;
 
 const StyledCommentHeader = styled.h3`
@@ -19,6 +23,10 @@ const StyledInput = styled.input`
   border: none;
   border-radius: 8px;
   padding: 16px;
+
+  @media (max-width: 768px) {
+    width: 100%;
+  }
 `;
 
 const StyledInputName = styled.input`
@@ -28,6 +36,10 @@ const StyledInputName = styled.input`
   border: none;
   border-radius: 8px;
   padding: 16px;
+
+  @media (max-width: 768px) {
+    width: 100%;
+  }
 `;
 const StyledButton = styled.button`
   width: max-content;
@@ -48,7 +60,7 @@ export default function CommentForm({ onSubmitComment }) {
       <StyledCommentHeader htmlFor="comment">
         Leave a comment:{" "}
       </StyledCommentHeader>
-      <label for="userName" style={{ fontWeight: "bold" }}>
+      <label htmlFor="userName" style={{ fontWeight: "bold" }}>
         Your name:
       </label>
       <StyledInputName
@@ -57,7 +69,7 @@ export default function CommentForm({ onSubmitComment }) {
         name="userName"
         required
       ></StyledInputName>
-      <label for="comment" style={{ fontWeight: "bold" }}>
+      <label htmlFor="comment" style={{ fontWeight: "bold" }}>
         Your comment:
       </label>
       <StyledInput
