@@ -19,5 +19,11 @@ export default createGlobalStyle`
     text-transform: uppercase;
     line-height: 80%;
     font-family: ${(props) => props.theme.headingFontFamily};
-  }
+
+    @media (max-width: 768px) {
+        font-size: 3rem;
+        margin-top: 80px;
+        line-height: 90%;
+      }
+    }
 `;

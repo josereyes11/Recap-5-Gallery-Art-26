@@ -13,6 +13,11 @@ const StyledBackContainer = styled.div`
   height: max-content;
   z-index: 10;
   position: relative;
+
+  @media (max-width: 768px) {
+    padding-top: 48px;
+    padding-left: 16px;
+  }
 `;
 
 const StyledBack = styled(Link)`
