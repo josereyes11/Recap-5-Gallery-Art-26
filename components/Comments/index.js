@@ -20,7 +20,7 @@ export default function Comments({ comments }) {
       {comments.map((comment, index) => (
         <StyledComment key={comment.slug + index}>
           <span>
-            {comment.user},{comment.date}, {comment.time}
+            {comment.user} {comment.date} {comment.time}
           </span>
           <p>{comment.text} </p>
         </StyledComment>

@@ -23,7 +23,3 @@ export default function SpotlightPage({ favorites, onToggleFavorite }) {
     </div>
   );
 }
-
-{
-  /* <h1>Spotlight piece</h1> */
-}

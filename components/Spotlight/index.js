@@ -43,6 +43,13 @@ const InfoColumn = styled.div`
   a:link {
     text-decoration: none;
     color: #421010;
+    width: 100%;
+  }
+
+  h3 {
+    hyphens: auto;
+    overflow-wrap: break-word;
+    line-height: 1.2;
   }
 `;
 

@@ -13,9 +13,10 @@ const InfoCard = styled.div`
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
+  margin-bottom: 24px;
 `;
 
-const TittleAndArtist = styled.div`
+const TitleAndArtist = styled.div`
   display: flex;
   flex-direction: row;
   align-items: baseline;
@@ -54,10 +55,10 @@ export default function ArtPiecePreview({
         }}
       />
       <InfoCard>
-        <TittleAndArtist>
+        <TitleAndArtist>
           <h3>{title}</h3>
           <p>{artist}</p>
-        </TittleAndArtist>
+        </TitleAndArtist>
         <FavoriteButton
           isFavorite={isFavorite}
           onToggleFavorite={() => onToggleFavorite(slug)}

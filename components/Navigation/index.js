@@ -1,5 +1,6 @@
 import Link from "next/link";
 import styled from "styled-components";
+import { useRouter } from "next/router";
 
 const NavigationBarInternLayout = styled.ul`
   display: flex;
@@ -12,26 +13,39 @@ const NavigationBarInternLayout = styled.ul`
   z-index: 10;
   top: 0;
   right: 0;
-  a,
-  a:visited,
-  a:link {
-    text-decoration: none;
-    color: #421010;
-  }
+`;
+
+const StyledLink = styled(Link)`
+  text-decoration: none;
+  color: #421010;
+  font-weight: ${(props) => (props.$active ? "bold" : "normal")};
 `;
 
 export default function Navigation() {
+  const router = useRouter();
   return (
     <nav>
       <NavigationBarInternLayout>
         <li>
-          <Link href="/">EXHIBIT B</Link>
+          <StyledLink href="/" $active={router.pathname === "/"}>
+            EXHIBIT B
+          </StyledLink>
         </li>
         <li>
-          <Link href="/gallery">Explore the gallery</Link>
+          <StyledLink
+            href="/gallery"
+            $active={router.pathname.startsWith("/gallery")}
+          >
+            Explore the gallery
+          </StyledLink>
         </li>
         <li>
-          <Link href="/favorites">Favorites</Link>
+          <StyledLink
+            href="/favorites"
+            $active={router.pathname === "/favorites"}
+          >
+            Favorites
+          </StyledLink>
         </li>
       </NavigationBarInternLayout>
     </nav>
