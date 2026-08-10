@@ -30,9 +30,14 @@ const StyledBack = styled(Link)`
   border-radius: 8px;
   text-decoration: none;
   color: #421010;
+  transition:
+    background-color 0.25s ease,
+    transform 0.25s ease;
+
   &:hover {
     background-color: #caaaaa;
     color: #421010;
+    transform: translateY(-2px);
   }
 `;
 
